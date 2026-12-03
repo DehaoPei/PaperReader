@@ -1,0 +1,10 @@
+/work/
+/tmp/
+/.paper_extract/
+/.agents/
+/KongNet_extracted.txt
+/tmp-few-*.txt
+__pycache__/
+*.pyc
+/user-config.local.json
+/_shared/user-config.local.json
