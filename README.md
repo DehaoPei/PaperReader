@@ -1,2 +1,2 @@
 # PaperReader
-Chat with paper
+Chat with papers and simulate academic exchanges
