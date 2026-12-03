@@ -22,7 +22,7 @@ description: Read and analyze academic PDFs, arXiv or Zotero papers. Trigger on 
 
 ## 保存与校验
 
-- 使用 [双语模板](assets/paper-note-template.md)。正文逐段或逐条中英对应，数字、表格、引用和公式共享。用实验与结论证据写一段 90–140 词的英文口播，覆盖问题、方法、主要结果及限制。传入 UTF-8 纯文本，运行 powershell.exe -NoProfile -File scripts/speak_summary.ps1 -Transcript SCRIPT.txt -Output OUTPUT.wav。首个正文内容嵌入本地 WAV，紧接原样英文稿与中文对照。若没有可用英文语音，保留文稿并注明音频生成状态。
+- 使用 [双语模板](assets/paper-note-template.md)。正文逐段或逐条中英对应，数字、表格、引用和公式共享。用实验与结论证据写一段 90–140 词的英文口播，覆盖问题、方法、主要结果及限制。传入 UTF-8 纯文本，运行 python scripts/speak_summary.py SCRIPT.txt OUTPUT.wav。论文口播每篇独立从 Andrew、Ava、Guy、Christopher、Jenny、David、Mark、Zira 八种美式音色等概率抽取。Andrew 和 Ava 是手动首选，用户指定音色时传 --voice NAME。前五种在线合成，只传英文口播稿；后三种在 Windows 本机生成。记录实际音色为 audio_voice，失败时用同一音色重试，保留已有音频或注明尚未生成。首个正文内容嵌入本地 WAV，紧接原样英文稿与中文对照。
 - 词汇各选约 5 个高频内容词与生僻术语。高频词标索引计数，术语须在原文出现。每项给 IPA、中英文释义与带页码的论文例句短引，音标无法核实时标待核对。按正文与附录覆盖范围说明词频口径。
 - 读取 ../_shared/user-config.json 及可选本地覆盖。按 Zotero 分类保存为 论文笔记/分类/方法名.md，不确定分类放 _待整理。首现核心概念使用内联 wikilink。按 [概念分类规则](references/concept-categories.md) 补缺失概念、添加代表工作。
 - 写入前逐项核对图片和音频实际存在、实验数字有出处、英文稿与音频输入一致。保存后运行 ../update-paper-reading-table/scripts/update_paper_reading_table.py --note NOTE.md。目录索引和笔记仓库提交/推送遵循共享配置。提交只暂存本篇关联文件。

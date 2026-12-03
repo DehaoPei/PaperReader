@@ -7,6 +7,7 @@ venue:
 tags: []
 zotero_collection: ""
 image_source: local
+audio_voice: VoiceName
 created: YYYY-MM-DD
 ---
 
